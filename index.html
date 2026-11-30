@@ -3,8 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ZanQuiz — Latihan Soal Seru</title>
+<title>ZanQuiz — Latihan Soal Seru untuk Anak SD</title>
+<meta name="description" content="Latihan soal seru untuk anak SD: mode drilling, kumpulkan bintang, dan soal bisa dibacakan. Gratis dari ZanDev Studio.">
 <meta name="theme-color" content="#4cc3ff">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- Open Graph / share preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZanQuiz">
+<meta property="og:title" content="ZanQuiz — Latihan Soal Seru untuk Anak SD">
+<meta property="og:description" content="Drilling soal sambil main: jawab, kumpulkan bintang, ulangi yang salah sampai bisa. By ZanDev Studio.">
+<meta property="og:url" content="https://zanquiz.zandev.id/">
+<meta property="og:image" content="https://zanquiz.zandev.id/og.jpg">
+<meta property="og:image:secure_url" content="https://zanquiz.zandev.id/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ZanQuiz — latihan soal seru untuk anak SD">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZanQuiz — Latihan Soal Seru untuk Anak SD">
+<meta name="twitter:description" content="Drilling soal sambil main: jawab, kumpulkan bintang, ulangi yang salah sampai bisa.">
+<meta name="twitter:image" content="https://zanquiz.zandev.id/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -194,6 +216,29 @@
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
   .kbd-hint{text-align:center;margin-top:16px;color:var(--ink-2);font-size:14px;font-weight:600;opacity:.8}
 
+  /* SPLASH */
+  .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    background:radial-gradient(circle at 50% 42%,#8fe0ff 0%,#4cc3ff 45%,#1f8fe0 100%);transition:opacity .5s ease, transform .5s ease;cursor:pointer;overflow:hidden}
+  .splash::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,.09) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .splash.hide{opacity:0;transform:scale(1.06);pointer-events:none}
+  .splash > *{position:relative}
+  .splash .s-logo{width:min(38vw,170px);height:min(38vw,170px);border-radius:28%;filter:drop-shadow(0 12px 0 rgba(15,80,140,.25));animation:sLogo .9s cubic-bezier(.2,1.6,.4,1) both}
+  @keyframes sLogo{0%{transform:scale(0) rotate(-25deg)}100%{transform:scale(1) rotate(0)}}
+  .splash .s-word{font-weight:800;font-size:min(16vw,76px);line-height:1;margin-top:14px;letter-spacing:1px;display:flex}
+  .splash .s-word span{display:inline-block;animation:sLetter .6s cubic-bezier(.2,1.6,.4,1) both}
+  .splash .s-word .z{color:#fff;text-shadow:0 6px 0 #1679c4}
+  .splash .s-word .q{color:#ffd23f;text-shadow:0 6px 0 #d99a00}
+  @keyframes sLetter{0%{transform:translateY(40px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+  .splash .s-tag{color:#fff;font-weight:700;font-size:20px;text-shadow:0 2px 0 rgba(15,80,140,.35);animation:fadeUp .5s .9s both}
+  .splash .s-load{width:150px;height:10px;border-radius:999px;background:rgba(255,255,255,.35);margin-top:22px;overflow:hidden;animation:fadeUp .4s 1s both}
+  .splash .s-load i{display:block;height:100%;width:0;background:#ffd23f;border-radius:999px;animation:load 1.3s .9s ease-out forwards}
+  @keyframes load{to{width:100%}}
+  .splash .s-by{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));color:rgba(255,255,255,.92);font-weight:700;font-size:15px;letter-spacing:.5px;animation:fadeUp .5s 1.1s both}
+  .splash .s-by b{color:#fff}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .logo img{width:38px;height:38px;border-radius:11px;box-shadow:0 3px 0 var(--sky-d)}
+
   @media (max-width:560px){
     .options{grid-template-columns:1fr}
     .mode-grid{grid-template-columns:1fr}
@@ -215,6 +260,13 @@
   </svg>
 </div>
 <canvas id="confetti"></canvas>
+<div class="splash" id="splash" aria-label="ZanQuiz sedang dimuat">
+  <img class="s-logo" src="assets/logo.svg" alt="ZanQuiz">
+  <div class="s-word" id="sWord"></div>
+  <div class="s-tag">Latihan soal seru untuk anak SD</div>
+  <div class="s-load"><i></i></div>
+  <div class="s-by">by <b>ZanDev Studio</b></div>
+</div>
 
 <!-- mascot template -->
 <template id="mascot-tpl">
@@ -233,7 +285,7 @@
 
 <div class="app">
   <div class="topbar">
-    <div class="logo" id="logo" title="Beranda">⭐ Zan<b>Quiz</b></div>
+    <div class="logo" id="logo" title="Beranda"><img src="assets/logo.svg" alt="">Zan<b>Quiz</b></div>
     <div class="spacer"></div>
     <div class="pill" id="coinPill" title="Total bintang">🌟 <span id="coins">0</span></div>
     <button class="icon-btn" id="soundBtn" title="Suara">🔊</button>
@@ -360,6 +412,7 @@
     [/bahasa|indonesia|baca|kata|kalimat/i, "📖", "#fff3d6"],
     [/inggris|english/i, "🔤", "#f1e8ff"],
     [/ips|sejarah|peta|pahlawan|budaya/i, "🗺️", "#ffe8ef"],
+    [/btq|quran|qur'an|surah|surat|ngaji|iqra|tajwid/i, "🕌", "#e3f6ef"],
     [/agama|pancasila|ppkn|moral/i, "🕊️", "#e8f7ff"],
   ];
   const PALETTE = ["#dcfbe8", "#e8f0ff", "#fff3d6", "#f1e8ff", "#ffe8ef", "#e8f7ff"];
@@ -797,8 +850,19 @@
   document.addEventListener("dragover", e => e.preventDefault());
   document.addEventListener("drop", e => { e.preventDefault(); if ($("#home").classList.contains("active") && e.dataTransfer.files.length && !e.target.closest(".add-card")) handleFiles(e.dataTransfer.files); });
 
+  // splash: letters + hide after min time and data loaded
+  (() => {
+    const w = $("#sWord");
+    "ZanQuiz".split("").forEach((ch, i) => { const s = document.createElement("span"); s.textContent = ch; s.className = i < 3 ? "z" : "q"; s.style.animationDelay = (0.35 + i * 0.07) + "s"; w.appendChild(s); });
+  })();
+  const splash = $("#splash");
+  const minShow = new Promise(r => setTimeout(r, 2200));
+  const hideSplash = () => { if (splash.classList.contains("hide")) return; splash.classList.add("hide"); setTimeout(() => splash.remove(), 600); };
+  splash.addEventListener("click", hideSplash);
+
   mountMascots();
-  loadLibrary();
+  Promise.all([loadLibrary(), minShow]).then(hideSplash);
+  setTimeout(hideSplash, 5000); // safety
 })();
 </script>
 </body>
