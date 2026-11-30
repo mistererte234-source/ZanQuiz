@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "title": "Latihan IPAS Kelas 3 SD",
+  "topic": "Penghuni Alam, Simbiosis, dan Energi",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "multiple_choice",
+      "prompt": "Rani melihat batu, air, pasir, dan seekor katak di kolam. Manakah yang termasuk komponen biotik?",
+      "options": {
+        "A": "Batu",
+        "B": "Air",
+        "C": "Katak",
+        "D": "Pasir"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "q02",
+      "type": "multiple_choice",
+      "prompt": "Manakah yang merupakan contoh populasi?",
+      "options": {
+        "A": "Seekor ayam di halaman",
+        "B": "Sekelompok bebek di sawah",
+        "C": "Seekor ikan dan seekor katak",
+        "D": "Sebuah batu di tepi kolam"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "q03",
+      "type": "multiple_choice",
+      "prompt": "Di kolam ada kelompok ikan, kelompok katak, dan kelompok teratai. Semua kelompok itu bersama-sama membentuk apa?",
+      "options": {
+        "A": "Komunitas",
+        "B": "Individu",
+        "C": "Populasi",
+        "D": "Simbiosis"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "q04",
+      "type": "multiple_choice",
+      "prompt": "Lebah mendapat nektar dari bunga. Lebah juga membantu penyerbukan bunga. Apa nama hubungan ini?",
+      "options": {
+        "A": "Parasitisme",
+        "B": "Komensalisme",
+        "C": "Persaingan",
+        "D": "Mutualisme"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "q05",
+      "type": "multiple_choice",
+      "prompt": "Benalu mengambil air dari pohon mangga tempatnya tumbuh. Apa akibatnya bagi kedua tumbuhan itu?",
+      "options": {
+        "A": "Keduanya diuntungkan.",
+        "B": "Keduanya dirugikan.",
+        "C": "Benalu diuntungkan, pohon dirugikan.",
+        "D": "Benalu dirugikan, pohon diuntungkan."
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "q06",
+      "type": "multiple_choice",
+      "prompt": "Anggrek menempel pada batang pohon untuk mendapat tempat tumbuh. Pohon itu tidak diuntungkan dan tidak dirugikan. Apa nama hubungan ini?",
+      "options": {
+        "A": "Komensalisme",
+        "B": "Mutualisme",
+        "C": "Parasitisme",
+        "D": "Persaingan"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "q07",
+      "type": "multiple_choice",
+      "prompt": "Dita menjemur handuk basah di bawah sinar matahari. Energi apa yang membantu mengeringkan handuk?",
+      "options": {
+        "A": "Energi bunyi",
+        "B": "Energi panas",
+        "C": "Energi listrik",
+        "D": "Energi gerak"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "q08",
+      "type": "multiple_choice",
+      "prompt": "Bima sarapan sebelum bermain sepak bola. Bentuk energi apa yang tersimpan dalam makanan Bima?",
+      "options": {
+        "A": "Energi gerak",
+        "B": "Energi bunyi",
+        "C": "Energi cahaya",
+        "D": "Energi kimia"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "q09",
+      "type": "multiple_choice",
+      "prompt": "Sista menyalakan senter saat listrik di rumah padam. Bagian senter manakah yang menyediakan energi listrik?",
+      "options": {
+        "A": "Baterai",
+        "B": "Sakelar",
+        "C": "Pegangan",
+        "D": "Kaca penutup"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "q10",
+      "type": "multiple_choice",
+      "prompt": "Kebiasaan mana yang membantu menghemat makanan?",
+      "options": {
+        "A": "Membuang nasi yang masih baik.",
+        "B": "Mengambil dua porsi saat kenyang.",
+        "C": "Mengambil secukupnya lalu menghabiskannya.",
+        "D": "Membiarkan buah membusuk."
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "q11",
+      "type": "short_answer",
+      "prompt": "Seekor kelinci adalah satu makhluk hidup. Dalam IPAS, satu makhluk hidup disebut ....",
+      "acceptedAnswers": [
+        "individu"
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "short_answer",
+      "prompt": "Di kolam, ikan membutuhkan air dan teratai membutuhkan cahaya matahari. Makhluk hidup dan benda tak hidup yang saling berhubungan di suatu tempat membentuk ....",
+      "acceptedAnswers": [
+        "ekosistem"
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "short_answer",
+      "prompt": "Baling-baling kipas yang sedang berputar memiliki energi ....",
+      "acceptedAnswers": [
+        "gerak",
+        "kinetik",
+        "energi gerak",
+        "energi kinetik",
+        "gerak (kinetik)"
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "short_answer",
+      "prompt": "Senar gitar bergetar saat dipetik sehingga menghasilkan energi ....",
+      "acceptedAnswers": [
+        "bunyi",
+        "energi bunyi"
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "short_answer",
+      "prompt": "Kelas sudah terang oleh cahaya matahari. Untuk menghemat listrik, kita sebaiknya ... lampu kelas.",
+      "acceptedAnswers": [
+        "mematikan",
+        "memadamkan"
+      ]
+    }
+  ]
+}

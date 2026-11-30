@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "title": "Latihan BTQ Kelas 3 SD",
+  "topic": "Isi Surah Al-Lail sampai An-Nas",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Menurut Surah Al-Lail ayat 5–7, sikap apa yang Allah puji?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Menyimpan semua harta untuk diri sendiri",
+        "B": "Suka memberi dan bertakwa",
+        "C": "Menilai teman dari hartanya",
+        "D": "Berbuat baik hanya agar dipuji"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "q02",
+      "prompt": "Dalam Surah Ad-Duha ayat 9, bagaimana kita diperintahkan memperlakukan anak yatim?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Membentaknya jika ia bertanya",
+        "B": "Menyuruhnya selalu mengalah",
+        "C": "Menjauhinya saat bermain",
+        "D": "Memperlakukannya dengan baik"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "q03",
+      "prompt": "Pesan apa yang diulang dalam Surah Al-Insyirah ayat 5–6?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Bersama kesulitan ada kemudahan",
+        "B": "Setiap pekerjaan harus selesai sendiri",
+        "C": "Kesulitan hanya dialami anak-anak",
+        "D": "Pekerjaan yang sulit boleh selalu ditinggalkan"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "q04",
+      "prompt": "Apa yang dijelaskan Surah At-Tin ayat 4 tentang manusia?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Semua manusia memiliki wajah yang sama",
+        "B": "Semua manusia memiliki kekuatan yang sama",
+        "C": "Allah menciptakan manusia dalam bentuk yang sebaik-baiknya",
+        "D": "Manusia dapat hidup tanpa pertolongan Allah"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "q05",
+      "prompt": "Perintah apa yang terdapat pada awal Surah Al-Alaq?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Berjalanlah ke pasar",
+        "B": "Bacalah dengan menyebut nama Tuhanmu",
+        "C": "Hitunglah jumlah bintang",
+        "D": "Bagikanlah makananmu"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "q06",
+      "prompt": "Apa keistimewaan Lailatulqadar menurut Surah Al-Qadr ayat 3?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Lebih baik daripada seribu bulan",
+        "B": "Selalu terjadi pada siang hari",
+        "C": "Hanya berlangsung satu menit",
+        "D": "Datang setiap pekan"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "q07",
+      "prompt": "Menurut Surah Al-Bayyinah ayat 5, bagaimana seharusnya kita beribadah kepada Allah?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Agar dipuji teman",
+        "B": "Hanya saat dilihat orang",
+        "C": "Agar mendapat hadiah",
+        "D": "Dengan ikhlas karena Allah"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "q08",
+      "prompt": "Menurut Surah Az-Zalzalah ayat 7–8, apa yang akan dilihat seseorang kelak?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Hanya amal yang diketahui teman",
+        "B": "Hanya amal yang besar",
+        "C": "Balasan amal baik dan buruk sekecil apa pun",
+        "D": "Hanya amal yang dilakukan bersama-sama"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "q09",
+      "prompt": "Surah Al-Adiyat ayat 6 mengingatkan bahwa manusia bisa mengingkari nikmat Tuhannya. Sikap apa yang perlu kita biasakan?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Bersyukur atas nikmat Allah",
+        "B": "Mengeluh saat mendapat makanan",
+        "C": "Membandingkan hadiah dengan milik teman",
+        "D": "Melupakan orang yang membantu kita"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "q10",
+      "prompt": "Pada hari Kiamat, gunung-gunung digambarkan seperti apa dalam Surah Al-Qariah ayat 5?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Batu yang tersusun rapi",
+        "B": "Bulu yang dihambur-hamburkan",
+        "C": "Pohon yang tumbuh tinggi",
+        "D": "Air yang membeku"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "q11",
+      "prompt": "Menurut Surah At-Takasur, kebiasaan apa yang dapat membuat manusia lalai?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Saling berbagi bekal",
+        "B": "Belajar bersama",
+        "C": "Menepati janji",
+        "D": "Bermegah-megahan"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "q12",
+      "prompt": "Dina mengingatkan temannya untuk berkata jujur dan tetap sabar. Ia mengamalkan pesan surah apa?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Al-Fil",
+        "B": "Al-Kausar",
+        "C": "Al-Asr",
+        "D": "Al-Lahab"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "q13",
+      "prompt": "Perilaku apa yang diperingatkan pada awal Surah Al-Humazah?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Mencela dan mengumpat orang lain",
+        "B": "Mendengarkan nasihat",
+        "C": "Meminjamkan alat tulis",
+        "D": "Menghibur teman yang sedih"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "q14",
+      "prompt": "Dalam Surah Al-Fil, apa yang dibawa burung-burung untuk dilemparkan kepada pasukan bergajah?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Daun kering",
+        "B": "Batu dari tanah yang terbakar",
+        "C": "Butiran pasir laut",
+        "D": "Ranting pohon"
+      },
+      "correctOption": "B"
+    },
+    {
+      "id": "q15",
+      "prompt": "Menurut Surah Quraisy ayat 4, nikmat apa yang Allah berikan kepada kaum Quraisy?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Kebun dan perahu",
+        "B": "Hujan dan salju",
+        "C": "Makanan dan rasa aman",
+        "D": "Emas dan perak"
+      },
+      "correctOption": "C"
+    },
+    {
+      "id": "q16",
+      "prompt": "Tindakan mana yang sesuai dengan pesan Surah Al-Maun ayat 1–3?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Menghardik anak yatim",
+        "B": "Menyembunyikan bekal agar tidak dibagi",
+        "C": "Menertawakan teman yang lapar",
+        "D": "Mengajak teman memberi makan orang miskin"
+      },
+      "correctOption": "D"
+    },
+    {
+      "id": "q17",
+      "prompt": "Dalam Surah Al-Kausar ayat 2, apa yang diperintahkan Allah selain melaksanakan salat?",
+      "type": "multiple_choice",
+      "options": {
+        "A": "Berkurban",
+        "B": "Berdagang",
+        "C": "Bepergian",
+        "D": "Berkebun"
+      },
+      "correctOption": "A"
+    },
+    {
+      "id": "q18",
+      "prompt": "Dalam Surah Al-Kafirun ayat terakhir, Nabi diperintahkan mengatakan bahwa untukmu agamamu dan untukku ....",
+      "type": "short_answer",
+      "acceptedAnswers": [
+        "agamaku",
+        "agama ku"
+      ]
+    },
+    {
+      "id": "q19",
+      "prompt": "Menurut Surah An-Nasr ayat 3, selain bertasbih memuji Allah, kita diperintahkan memohon ... kepada-Nya.",
+      "type": "short_answer",
+      "acceptedAnswers": [
+        "ampunan",
+        "ampun",
+        "pengampunan"
+      ]
+    },
+    {
+      "id": "q20",
+      "prompt": "Dalam Surah Al-Lahab ayat 2, harta dan usaha siapa yang disebut tidak berguna baginya?",
+      "type": "short_answer",
+      "acceptedAnswers": [
+        "abu lahab",
+        "abu lahab bin abdul mutalib"
+      ]
+    },
+    {
+      "id": "q21",
+      "prompt": "Surah Al-Ikhlas ayat 1 menjelaskan bahwa Allah itu Maha ....",
+      "type": "short_answer",
+      "acceptedAnswers": [
+        "esa"
+      ]
+    },
+    {
+      "id": "q22",
+      "prompt": "Dalam Surah Al-Falaq ayat 2, kita memohon perlindungan kepada Allah dari ... makhluk yang Dia ciptakan.",
+      "type": "short_answer",
+      "acceptedAnswers": [
+        "kejahatan",
+        "keburukan"
+      ]
+    },
+    {
+      "id": "q23",
+      "prompt": "Menurut Surah An-Nas ayat 5, bisikan jahat itu masuk ke dalam ... manusia.",
+      "type": "short_answer",
+      "acceptedAnswers": [
+        "dada",
+        "hati"
+      ]
+    }
+  ]
+}
