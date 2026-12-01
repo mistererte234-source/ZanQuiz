@@ -128,6 +128,8 @@
   .tag-s.best{background:#fff4d0;color:#9a6400}
   .tag-s.new{background:#e6fbef;color:#14804a}
   .tag-s.del{background:#fff0f2;color:var(--berry-d);border:0;font-family:inherit;cursor:pointer}
+  .tag-s.up{background:#eef0ff;color:#5a46d6}
+  .link-btn{border:0;background:none;font:inherit;color:var(--sky-d);text-decoration:underline;cursor:pointer;padding:0}
   .quiz-card .go{flex-shrink:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--grass);color:#fff;font-size:20px;box-shadow:0 4px 0 var(--grass-d)}
   .add-card{justify-content:center;border:3px dashed #9fd7f5;background:rgba(255,255,255,.65);box-shadow:none;color:var(--sky-d);font-weight:800;font-size:17px;padding:14px}
   .add-card::before{display:none}
@@ -503,27 +505,54 @@
     if (!qs.length) throw new Error("Tidak ada soal yang formatnya dikenali.");
     return { title: raw.title || "Latihan Tanpa Judul", topic: raw.topic || "", questions: qs };
   }
-  const keyOf = d => (d.title + "|" + d.topic + "|" + d.questions.length).toLowerCase();
+  // key = judul + topik, jadi file baru dengan judul sama dianggap "versi baru" (update), bukan set tambahan
+  const keyOf = d => (d.title + "|" + d.topic).toLowerCase().replace(/\s+/g, " ").trim();
+  const RANK = { upload: 3, folder: 2, builtin: 1 };
 
   function addToLibrary(raw, source, silent) {
     const data = validateQuiz(raw);
     const key = keyOf(data);
-    const existing = state.library.findIndex(x => x.key === key);
+    const existing = state.library.findIndex(x => x.key === key && x.source === source);
+    const replaced = existing >= 0 || state.library.some(x => x.key === key);
     const item = { key, data, raw, source };
     if (existing >= 0) state.library[existing] = item; else state.library.push(item);
-    if (source === "upload") saveUploads();
+    if (source === "upload") { saveUploads(); unhide(key); }
     if (!silent) renderHome();
-    return item;
+    return { item, replaced };
+  }
+  // daftar yang tampil: satu kartu per judul (versi upload > folder server > bawaan), tanpa yang disembunyikan
+  function visibleLibrary() {
+    const hidden = new Set(LS.get("hidden", []));
+    const byKey = new Map();
+    for (const it of state.library) {
+      const cur = byKey.get(it.key);
+      if (!cur || RANK[it.source] > RANK[cur.source]) byKey.set(it.key, it);
+    }
+    return [...byKey.values()].filter(it => !hidden.has(it.key));
+  }
+  const hiddenCount = () => { const keys = new Set(state.library.map(x => x.key)); return LS.get("hidden", []).filter(k => keys.has(k)).length; };
+  function unhide(key) { LS.set("hidden", LS.get("hidden", []).filter(k => k !== key)); }
+  function deleteSet(item) {
+    const title = item.data.title;
+    if (item.source === "upload") {
+      const fallback = state.library.find(x => x.key === item.key && x.source !== "upload");
+      const msg = fallback
+        ? `Hapus versi upload "${title}"?\n\nSet ini akan kembali ke versi dari server.`
+        : `Hapus "${title}" dari daftar?\n\nFile JSON-nya harus di-upload ulang kalau mau dipakai lagi.`;
+      if (!confirm(msg)) return;
+      state.library = state.library.filter(x => x !== item); saveUploads();
+      toast(fallback ? "Kembali ke versi server ✔" : "Set soal dihapus 🗑️");
+    } else {
+      if (!confirm(`Sembunyikan "${title}" di perangkat ini?\n\nSet ini masih ada di server. Bisa ditampilkan lagi lewat tombol "Tampilkan lagi".`)) return;
+      LS.set("hidden", [...new Set([...LS.get("hidden", []), item.key])]);
+      toast("Set soal disembunyikan 🙈");
+    }
+    renderHome();
   }
   function saveUploads() { LS.set("uploads", state.library.filter(x => x.source === "upload").map(x => x.raw)); }
 
   async function loadLibrary() {
-    // 1) embedded sample(s)
-    try {
-      const b = JSON.parse($("#builtin-quizzes").textContent);
-      (Array.isArray(b) ? b : [b]).forEach(q => { try { addToLibrary(q, "builtin", true); } catch {} });
-    } catch {}
-    // 2) folder manifest (works when served over http, e.g. Vercel / Live Server)
+    // 1) folder server: json files/index.json (jalan kalau dibuka lewat http/https)
     if (location.protocol.startsWith("http")) {
       try {
         const res = await fetch("json files/index.json", { cache: "no-store" });
@@ -535,7 +564,14 @@
         }
       } catch {}
     }
-    // 3) uploads saved in this browser
+    // 2) contoh bawaan — hanya dipakai kalau folder server tidak bisa dibaca (misal dibuka offline dari file)
+    if (!state.library.some(x => x.source === "folder")) {
+      try {
+        const b = JSON.parse($("#builtin-quizzes").textContent);
+        (Array.isArray(b) ? b : [b]).forEach(q => { try { addToLibrary(q, "builtin", true); } catch {} });
+      } catch {}
+    }
+    // 3) upload yang tersimpan di browser ini
     LS.get("uploads", []).forEach(q => { try { addToLibrary(q, "upload", true); } catch {} });
     renderHome();
   }
@@ -648,7 +684,8 @@
   function renderHome() {
     const grid = $("#quizGrid"); grid.innerHTML = "";
     const best = LS.get("best", {});
-    state.library.forEach((item, i) => {
+    const list = visibleLibrary();
+    list.forEach((item, i) => {
       const { data } = item; const look = quizLook(data, i); const b = best[item.key];
       const nMC = data.questions.filter(q => q.type === "multiple_choice").length, nSA = data.questions.length - nMC;
       const el = document.createElement("div");
@@ -662,12 +699,13 @@
           <div class="tags">
             <span class="tag-s">${data.questions.length} soal</span>
             ${b ? `<span class="tag-s best">🏆 ${b.score} ${"★".repeat(b.stars)}${"☆".repeat(3 - b.stars)}</span>` : `<span class="tag-s new">✨ Baru</span>`}
-            ${item.source === "upload" ? `<button class="tag-s del" title="Hapus dari daftar">Hapus</button>` : ""}
+            ${item.source === "upload" ? `<span class="tag-s up">📤 Upload</span>` : ""}
+            <button class="tag-s del" title="${item.source === "upload" ? "Hapus set soal ini" : "Sembunyikan di perangkat ini"}">🗑️ Hapus</button>
           </div>
         </div>
         <div class="go" aria-hidden="true">▶</div>`;
       el.addEventListener("click", e => {
-        if (e.target.closest(".del")) { e.stopPropagation(); if (confirm("Hapus \"" + data.title + "\" dari daftar?")) { state.library = state.library.filter(x => x !== item); saveUploads(); renderHome(); } return; }
+        if (e.target.closest(".del")) { e.stopPropagation(); deleteSet(item); return; }
         sfx.tap(); openSetup(item);
       });
       el.addEventListener("keydown", e => { if (e.key === "Enter") el.click(); });
@@ -685,7 +723,9 @@
     $("#stStars").textContent = LS.get("coins", 0);
     $("#stRuns").textContent = LS.get("runs", 0);
     $("#stStreak").textContent = LS.get("bestStreak", 0);
-    $("#libCount").textContent = state.library.length + " set soal";
+    const hc = hiddenCount();
+    $("#libCount").innerHTML = list.length + " set soal" + (hc ? ` · <button class="link-btn" id="unhideBtn">Tampilkan lagi (${hc})</button>` : "");
+    if (hc) $("#unhideBtn").addEventListener("click", () => { LS.set("hidden", []); toast("Semua set soal ditampilkan lagi 👀"); renderHome(); });
     greet();
   }
   function greet() {
@@ -693,12 +733,15 @@
     $("#greet").textContent = n ? `Halo, ${n}! Siap jadi juara? 💪` : "Halo! Tulis namamu dulu, yuk!";
   }
   async function handleFiles(files) {
-    let ok = 0;
+    let added = 0, updated = 0;
     for (const f of files) {
-      try { addToLibrary(JSON.parse(await f.text()), "upload"); ok++; }
+      try { const r = addToLibrary(JSON.parse((await f.text()).replace(/^\uFEFF/, "")), "upload"); r.replaced ? updated++ : added++; }
       catch (e) { toast(`"${f.name}" tidak bisa dibaca: ${e.message}`); }
     }
-    if (ok) { toast(`${ok} set soal ditambahkan! 🎉`); confetti(40); }
+    if (added || updated) {
+      toast([added && `${added} set soal ditambahkan`, updated && `${updated} set soal diperbarui`].filter(Boolean).join(", ") + "! 🎉");
+      confetti(40);
+    }
   }
 
   /* ---------- SETUP ---------- */
