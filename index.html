@@ -89,6 +89,10 @@
   .btn.small{font-size:16px;padding:10px 16px;border-radius:14px}
   .btn[disabled]{opacity:.5;pointer-events:none}
   .btn.block{width:100%}
+  .btn.wa{background:#25d366;box-shadow:0 6px 0 #149c4a}.btn.wa:active{box-shadow:0 1px 0 #149c4a}
+  .btn.wa-line{background:#fff;color:#128c4b;border:3px solid #25d366;box-shadow:0 5px 0 #b8efcf;font-size:18px;padding:11px 16px}.btn.wa-line:active{box-shadow:0 1px 0 #b8efcf}
+  .wa-ic{width:24px;height:24px;flex-shrink:0}
+  .share-note{font-size:14px;color:var(--ink-2);text-align:center;margin-top:6px;font-weight:600}
 
   /* HOME */
   .hero{position:relative;overflow:hidden;border-radius:28px;padding:18px 18px 16px;color:#fff;
@@ -390,6 +394,8 @@
         <button class="btn ghost" id="backHome" title="Kembali" style="flex-shrink:0">⬅</button>
         <button class="btn block" id="startBtn">Mulai! 🚀</button>
       </div>
+      <button class="btn wa-line block" id="shareSetBtn" style="margin-top:14px"><svg class="wa-ic" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.1 16 5.1s11 4.8 11 10.7-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6 0-.2-.3-.3-.6-.4z"/></svg> Bagikan ke WhatsApp</button>
+      <div class="share-note" id="shareNote" hidden></div>
     </div>
   </section>
 
@@ -433,6 +439,7 @@
       </div>
       <div class="review" id="review"></div>
       <div class="btn-col">
+        <button class="btn wa" id="shareScoreBtn"><svg class="wa-ic" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.1 16 5.1s11 4.8 11 10.7-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6 0-.2-.3-.3-.6-.4z"/></svg> Pamer nilai ke WA</button>
         <button class="btn sun" id="retryWrongBtn">🎯 Latih yang salah saja</button>
         <button class="btn" id="againBtn">🔁 Main lagi</button>
         <button class="btn ghost" id="homeBtn">🏠 Pilih latihan lain</button>
@@ -509,12 +516,13 @@
   const keyOf = d => (d.title + "|" + d.topic).toLowerCase().replace(/\s+/g, " ").trim();
   const RANK = { upload: 3, folder: 2, builtin: 1 };
 
-  function addToLibrary(raw, source, silent) {
+  const slugify = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function addToLibrary(raw, source, silent, file) {
     const data = validateQuiz(raw);
     const key = keyOf(data);
     const existing = state.library.findIndex(x => x.key === key && x.source === source);
     const replaced = existing >= 0 || state.library.some(x => x.key === key);
-    const item = { key, data, raw, source };
+    const item = { key, data, raw, source, slug: file ? slugify(file.replace(/\.json$/i, "")) : slugify(data.title) };
     if (existing >= 0) state.library[existing] = item; else state.library.push(item);
     if (source === "upload") { saveUploads(); unhide(key); }
     if (!silent) renderHome();
@@ -559,7 +567,7 @@
         if (res.ok) {
           const list = await res.json();
           for (const f of (list.files || list)) {
-            try { const r = await fetch("json files/" + encodeURIComponent(f), { cache: "no-store" }); if (r.ok) addToLibrary(await r.json(), "folder", true); } catch {}
+            try { const r = await fetch("json files/" + encodeURIComponent(f), { cache: "no-store" }); if (r.ok) addToLibrary(await r.json(), "folder", true, f); } catch {}
           }
         }
       } catch {}
@@ -744,9 +752,58 @@
     }
   }
 
+  /* ---------- SHARE WA ---------- */
+  const SITE = location.protocol.startsWith("http") ? location.origin + location.pathname : "https://zanquiz.zandev.id/";
+  const linkFor = item => SITE + "?set=" + encodeURIComponent(item.slug);
+  const canLink = item => item.source !== "upload" || state.library.some(x => x.key === item.key && x.source === "folder");
+  const today = () => new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  function openWA(text) {
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+  function shareSet(item) {
+    const d = item.data;
+    const lines = [
+      `📚 *Soal hari ini — ${today()}*`,
+      ``,
+      `*${d.title}*`,
+      d.topic ? `${d.topic}` : null,
+      `${d.questions.length} soal · bisa sambil main dan kumpulkan bintang ⭐`,
+      ``,
+      `Yuk kerjakan di ZanQuiz 👇`,
+      canLink(item) ? linkFor(item) : SITE
+    ].filter(x => x !== null);
+    openWA(lines.join("\n"));
+  }
+  function shareScore() {
+    const r = state.lastResult; if (!r) return;
+    const item = state.current, n = state.name.trim();
+    const text = [
+      `🏆 ${n ? n + " dapat" : "Aku dapat"} nilai *${r.score}* ${"⭐".repeat(r.stars) || "💪"} di *${item.data.title}*!`,
+      `${r.firstOK} dari ${r.total} soal benar langsung${r.bestStreak >= 3 ? `, ${r.bestStreak} benar beruntun 🔥` : ""}.`,
+      ``,
+      `Berani coba? 👇`,
+      canLink(item) ? linkFor(item) : SITE
+    ].join("\n");
+    openWA(text);
+  }
+  $("#shareSetBtn").addEventListener("click", () => { sfx.tap(); shareSet(state.current); });
+  $("#shareScoreBtn").addEventListener("click", () => { sfx.tap(); shareScore(); });
+
+  // buka set langsung dari link ?set=...
+  function openFromLink() {
+    const want = new URLSearchParams(location.search).get("set"); if (!want) return;
+    const w = slugify(want);
+    const item = visibleLibrary().find(x => x.slug === w || slugify(x.data.title) === w) || state.library.find(x => x.slug === w || slugify(x.data.title) === w);
+    history.replaceState(null, "", location.pathname);
+    if (item) openSetup(item); else toast("Soal dari link tidak ditemukan. Pilih latihan lain, ya 🙂");
+  }
+
   /* ---------- SETUP ---------- */
   function openSetup(item) {
     state.current = item;
+    const note = $("#shareNote");
+    note.hidden = canLink(item);
+    note.textContent = "Set ini hasil upload di perangkat ini. Teman akan dapat link ke beranda ZanQuiz, bukan langsung ke set ini.";
     const look = quizLook(item.data, state.library.indexOf(item));
     $("#setupEmoji").textContent = look.emoji; $("#setupEmoji").style.background = look.color;
     $("#setupTitle").textContent = item.data.title;
@@ -915,6 +972,7 @@
     const firstOK = qs.filter(id => r.firstTry[id]).length;
     const score = Math.round(firstOK / r.total * 100);
     const stars = score >= 90 ? 3 : score >= 70 ? 2 : score >= 40 ? 1 : 0;
+    state.lastResult = { score, stars, firstOK, total: r.total, bestStreak: r.bestStreak };
     $("#bar").style.width = "100%";
     show("result");
     const n = state.name.trim();
@@ -975,7 +1033,7 @@
   splash.addEventListener("click", hideSplash);
 
   mountMascots();
-  Promise.all([loadLibrary(), minShow]).then(hideSplash);
+  Promise.all([loadLibrary(), minShow]).then(() => { hideSplash(); openFromLink(); });
   setTimeout(hideSplash, 5000); // safety
 })();
 </script>
